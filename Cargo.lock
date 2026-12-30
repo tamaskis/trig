@@ -3,32 +3,14 @@
 version = 4
 
 [[package]]
-name = "autocfg"
-version = "1.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ace50bade8e6234aa140d9a2f552bbee1db4d353f69b8217bc503490fc1a9f26"
-
-[[package]]
-name = "num-traits"
-version = "0.2.19"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "071dfc062690e90b734c0b2273ce72ad0ffa95f0c74596bc250dcfd960262841"
-dependencies = [
- "autocfg",
-]
-
-[[package]]
 name = "numtest"
-version = "0.5.0"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "28ab4261c88eada9b7b0d70917a41f81ad3c292061a4fea41816e06854ff1e15"
-dependencies = [
- "num-traits",
-]
+checksum = "c4b4fc7af556e073cf4428f4b6f300e82ca801d4a6be3ff48d023d532e45a477"
 
 [[package]]
 name = "trig"
-version = "0.4.0"
+version = "0.5.0"
 dependencies = [
  "numtest",
 ]

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.0
+
+1. Specified the minimum supported Rust version (`rust-version`) as `1.90`.
+1. Updated `numtest` dev dependency from `0.5.0` to `0.9.0`.
+1. Improved the accuracy of `asec`, `acsc`, `asech`, and `acoth` (and `asecd` and `acscd`) for arguments near ±1.
+1. Changed `cot` (and `cotd`) to be computed as `cos / sin` instead of `1 / tan`.
+1. Added round trip tests for all inverse methods.
+
 ## 0.4.0 
 
 1. Enabled stricter lints.

@@ -17,7 +17,7 @@ impl Trig for f32 {
         1.0 / self.cos()
     }
     fn cot(&self) -> f32 {
-        1.0 / self.tan()
+        self.cos() / self.sin()
     }
     fn asin(&self) -> f32 {
         f32::asin(*self)
@@ -32,10 +32,18 @@ impl Trig for f32 {
         f32::atan2(*self, *other)
     }
     fn acsc(&self) -> f32 {
-        (1.0 / self).asin()
+        // More accurate than asin(1/x) near |x| = 1, where rounding 1/x is amplified. The square
+        // roots are kept separate so that the product does not overflow for large |x|.
+        let abs = self.abs();
+        1.0_f32
+            .copysign(*self)
+            .atan2((abs - 1.0).sqrt() * (abs + 1.0).sqrt())
     }
     fn asec(&self) -> f32 {
-        (1.0 / self).acos()
+        // More accurate than acos(1/x) near |x| = 1, where rounding 1/x is amplified. The square
+        // roots are kept separate so that the product does not overflow for large |x|.
+        let abs = self.abs();
+        ((abs - 1.0).sqrt() * (abs + 1.0).sqrt()).atan2(1.0_f32.copysign(*self))
     }
     fn acot(&self) -> f32 {
         (1.0 / self).atan()
@@ -116,10 +124,14 @@ impl Trig for f32 {
         (1.0 / self).asinh()
     }
     fn asech(&self) -> f32 {
-        (1.0 / self).acosh()
+        // acosh(1 + t) with t = 1/x - 1, written to avoid the cancellation in acosh(1/x) near
+        // x = 1.
+        let t = (1.0 - self) / self;
+        (t + t.sqrt() * (t + 2.0).sqrt()).ln_1p()
     }
     fn acoth(&self) -> f32 {
-        (1.0 / self).atanh()
+        // More accurate than atanh(1/x) near |x| = 1, where rounding 1/x is amplified.
+        (0.5 * (2.0 / (self.abs() - 1.0)).ln_1p()).copysign(*self)
     }
 }
 
@@ -208,9 +220,10 @@ mod test {
 
     #[test]
     fn test_asec() {
-        assert_eq!(
+        assert_equal_to_atol!(
             std::f32::consts::FRAC_PI_4.sec().asec(),
-            std::f32::consts::FRAC_PI_4
+            std::f32::consts::FRAC_PI_4,
+            1e-6
         );
     }
 
@@ -297,7 +310,7 @@ mod test {
 
     #[test]
     fn test_asecd() {
-        assert_eq!(45.0_f32.secd().asecd(), 45.0_f32);
+        assert_equal_to_atol!(45.0_f32.secd().asecd(), 45.0_f32, 1e-5);
     }
 
     #[test]
@@ -371,5 +384,60 @@ mod test {
     #[test]
     fn test_acoth() {
         assert_equal_to_atol!(1.5_f32.coth().acoth(), 1.5, 1e-6);
+    }
+
+    // Reference values below were computed with 200-bit arithmetic (mpmath). The arguments are
+    // exactly representable, so these detect the accuracy loss near |x| = 1 that comes from
+    // rounding 1/x.
+
+    /// Assert that two values are equal to within a relative tolerance of a few ulps.
+    fn assert_close(actual: f32, expected: f32) {
+        assert_equal_to_atol!(actual / expected, 1.0, 4.0 * f32::EPSILON);
+    }
+
+    #[test]
+    fn test_asec_near_one() {
+        let e = 3.0 * 2.0_f32.powi(-14);
+        assert_close((1.0 + e).asec(), 0.019_135_179);
+        assert_close((-1.0 - e).asec(), 3.122_457_5);
+    }
+
+    #[test]
+    fn test_acsc_near_one() {
+        let e = 3.0 * 2.0_f32.powi(-14);
+        assert_close((1.0 + e).acsc(), 1.551_661_1);
+        assert_close((-1.0 - e).acsc(), -1.551_661_1);
+    }
+
+    #[test]
+    fn test_asech_near_one() {
+        assert_close((1.0 - 3.0 * 2.0_f32.powi(-14)).asech(), 0.019_138_1);
+    }
+
+    #[test]
+    fn test_acoth_near_one() {
+        let e = 3.0 * 2.0_f32.powi(-14);
+        assert_close((1.0 + e).acoth(), 4.649_343_5);
+        assert_close((-1.0 - e).acoth(), -4.649_343_5);
+    }
+
+    #[test]
+    fn test_inverse_edge_cases() {
+        assert_eq!(1.0_f32.asec(), 0.0);
+        assert_equal_to_atol!((-1.0_f32).asec(), std::f32::consts::PI, 1e-6);
+        assert_equal_to_atol!(f32::INFINITY.asec(), std::f32::consts::FRAC_PI_2, 1e-6);
+        assert_equal_to_atol!(f32::MAX.asec(), std::f32::consts::FRAC_PI_2, 1e-6);
+        assert_equal_to_atol!(1.0_f32.acsc(), std::f32::consts::FRAC_PI_2, 1e-6);
+        assert_eq!(f32::INFINITY.acsc(), 0.0);
+        assert_eq!(1.0_f32.asech(), 0.0);
+        assert_eq!(0.0_f32.asech(), f32::INFINITY);
+        assert_eq!(1.0_f32.acoth(), f32::INFINITY);
+        assert_eq!((-1.0_f32).acoth(), f32::NEG_INFINITY);
+        assert_eq!(f32::INFINITY.acoth(), 0.0);
+        assert!(0.5_f32.asec().is_nan());
+        assert!(0.5_f32.acsc().is_nan());
+        assert!(1.5_f32.asech().is_nan());
+        assert!((-0.5_f32).asech().is_nan());
+        assert!(0.5_f32.acoth().is_nan());
     }
 }

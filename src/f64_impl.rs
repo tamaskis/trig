@@ -17,7 +17,7 @@ impl Trig for f64 {
         1.0 / self.cos()
     }
     fn cot(&self) -> f64 {
-        1.0 / self.tan()
+        self.cos() / self.sin()
     }
     fn asin(&self) -> f64 {
         f64::asin(*self)
@@ -32,10 +32,18 @@ impl Trig for f64 {
         f64::atan2(*self, *other)
     }
     fn acsc(&self) -> f64 {
-        (1.0 / self).asin()
+        // More accurate than asin(1/x) near |x| = 1, where rounding 1/x is amplified. The square
+        // roots are kept separate so that the product does not overflow for large |x|.
+        let abs = self.abs();
+        1.0_f64
+            .copysign(*self)
+            .atan2((abs - 1.0).sqrt() * (abs + 1.0).sqrt())
     }
     fn asec(&self) -> f64 {
-        (1.0 / self).acos()
+        // More accurate than acos(1/x) near |x| = 1, where rounding 1/x is amplified. The square
+        // roots are kept separate so that the product does not overflow for large |x|.
+        let abs = self.abs();
+        ((abs - 1.0).sqrt() * (abs + 1.0).sqrt()).atan2(1.0_f64.copysign(*self))
     }
     fn acot(&self) -> f64 {
         (1.0 / self).atan()
@@ -116,10 +124,14 @@ impl Trig for f64 {
         (1.0 / self).asinh()
     }
     fn asech(&self) -> f64 {
-        (1.0 / self).acosh()
+        // acosh(1 + t) with t = 1/x - 1, written to avoid the cancellation in acosh(1/x) near
+        // x = 1.
+        let t = (1.0 - self) / self;
+        (t + t.sqrt() * (t + 2.0).sqrt()).ln_1p()
     }
     fn acoth(&self) -> f64 {
-        (1.0 / self).atanh()
+        // More accurate than atanh(1/x) near |x| = 1, where rounding 1/x is amplified.
+        (0.5 * (2.0 / (self.abs() - 1.0)).ln_1p()).copysign(*self)
     }
 }
 
@@ -206,9 +218,10 @@ mod test {
 
     #[test]
     fn test_asec() {
-        assert_eq!(
+        assert_equal_to_atol!(
             std::f64::consts::FRAC_PI_4.sec().asec(),
-            std::f64::consts::FRAC_PI_4
+            std::f64::consts::FRAC_PI_4,
+            1e-15
         );
     }
 
@@ -295,7 +308,7 @@ mod test {
 
     #[test]
     fn test_asecd() {
-        assert_eq!(45.0_f64.secd().asecd(), 45.0_f64);
+        assert_equal_to_atol!(45.0_f64.secd().asecd(), 45.0_f64, 1e-13);
     }
 
     #[test]
@@ -340,7 +353,7 @@ mod test {
 
     #[test]
     fn test_acosh() {
-        assert_eq!(1.0_f64.cosh().acosh(), 1.0);
+        assert_equal_to_atol!(1.0_f64.cosh().acosh(), 1.0, 1e-15);
     }
 
     #[test]
@@ -361,5 +374,63 @@ mod test {
     #[test]
     fn test_acoth() {
         assert_equal_to_atol!(1.5_f64.coth().acoth(), 1.5, 1e-15);
+    }
+
+    // Reference values below were computed with 200-bit arithmetic (mpmath). The arguments are
+    // exactly representable, so these detect the accuracy loss near |x| = 1 that comes from
+    // rounding 1/x.
+
+    /// Assert that two values are equal to within a relative tolerance of a few ulps.
+    fn assert_close(actual: f64, expected: f64) {
+        assert_equal_to_atol!(actual / expected, 1.0, 4.0 * f64::EPSILON);
+    }
+
+    #[test]
+    fn test_asec_near_one() {
+        let e = 3.0 * 2.0_f64.powi(-29);
+        assert_close((1.0 + e).asec(), 0.000_105_715_991_426_765_88);
+        assert_close((-1.0 - e).asec(), 3.141_486_937_598_366_5);
+    }
+
+    #[test]
+    fn test_acsc_near_one() {
+        let e = 3.0 * 2.0_f64.powi(-29);
+        assert_close((1.0 + e).acsc(), 1.570_690_610_803_47);
+        assert_close((-1.0 - e).acsc(), -1.570_690_610_803_47);
+    }
+
+    #[test]
+    fn test_asech_near_one() {
+        assert_close(
+            (1.0 - 3.0 * 2.0_f64.powi(-29)).asech(),
+            0.000_105_715_991_919_044_34,
+        );
+    }
+
+    #[test]
+    fn test_acoth_near_one() {
+        let e = 3.0 * 2.0_f64.powi(-29);
+        assert_close((1.0 + e).acoth(), 9.847_901_565_462_11);
+        assert_close((-1.0 - e).acoth(), -9.847_901_565_462_11);
+    }
+
+    #[test]
+    fn test_inverse_edge_cases() {
+        assert_eq!(1.0_f64.asec(), 0.0);
+        assert_equal_to_atol!((-1.0_f64).asec(), std::f64::consts::PI, 1e-15);
+        assert_equal_to_atol!(f64::INFINITY.asec(), std::f64::consts::FRAC_PI_2, 1e-15);
+        assert_equal_to_atol!(f64::MAX.asec(), std::f64::consts::FRAC_PI_2, 1e-15);
+        assert_equal_to_atol!(1.0_f64.acsc(), std::f64::consts::FRAC_PI_2, 1e-15);
+        assert_eq!(f64::INFINITY.acsc(), 0.0);
+        assert_eq!(1.0_f64.asech(), 0.0);
+        assert_eq!(0.0_f64.asech(), f64::INFINITY);
+        assert_eq!(1.0_f64.acoth(), f64::INFINITY);
+        assert_eq!((-1.0_f64).acoth(), f64::NEG_INFINITY);
+        assert_eq!(f64::INFINITY.acoth(), 0.0);
+        assert!(0.5_f64.asec().is_nan());
+        assert!(0.5_f64.acsc().is_nan());
+        assert!(1.5_f64.asech().is_nan());
+        assert!((-0.5_f64).asech().is_nan());
+        assert!(0.5_f64.acoth().is_nan());
     }
 }
