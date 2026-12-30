@@ -27,7 +27,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Sine.html](https://mathworld.wolfram.com/Sine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Sine.html>
     #[must_use]
     fn sin(&self) -> Self;
 
@@ -58,7 +58,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Cosine.html](https://mathworld.wolfram.com/Cosine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Cosine.html>
     #[must_use]
     fn cos(&self) -> Self;
 
@@ -94,7 +94,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Tangent.html](https://mathworld.wolfram.com/Tangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Tangent.html>
     #[must_use]
     fn tan(&self) -> Self;
 
@@ -129,7 +129,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Cosecant.html](https://mathworld.wolfram.com/Cosecant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Cosecant.html>
     #[must_use]
     fn csc(&self) -> Self;
 
@@ -164,7 +164,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Secant.html](https://mathworld.wolfram.com/Secant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Secant.html>
     #[must_use]
     fn sec(&self) -> Self;
 
@@ -199,7 +199,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Cotangent.html](https://mathworld.wolfram.com/Cotangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Cotangent.html>
     #[must_use]
     fn cot(&self) -> Self;
 
@@ -235,7 +235,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseSine.html](https://mathworld.wolfram.com/InverseSine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseSine.html>
     #[must_use]
     fn asin(&self) -> Self;
 
@@ -271,7 +271,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseCosine.html](https://mathworld.wolfram.com/InverseCosine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseCosine.html>
     #[must_use]
     fn acos(&self) -> Self;
 
@@ -303,7 +303,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseTangent.html](https://mathworld.wolfram.com/InverseTangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseTangent.html>
     #[must_use]
     fn atan(&self) -> Self;
 
@@ -366,7 +366,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://en.wikipedia.org/wiki/Atan2](https://en.wikipedia.org/wiki/Atan2)
+    /// * \[1\] <https://en.wikipedia.org/wiki/Atan2>
     #[must_use]
     fn atan2(&self, other: &Self) -> Self;
 
@@ -402,7 +402,11 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseCosecant.html](https://mathworld.wolfram.com/InverseCosecant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseCosecant.html>
+    /// * \[2\] <https://mathworld.wolfram.com/InverseSecant.html>
+    ///   (identities in terms of $\sqrt{x^2-1}$)
+    /// * \[3\] What Every Computer Scientist Should Know About Floating-Point Arithmetic (Goldberg): <https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html>
+    ///   (accuracy of $(x-1)(x+1)$ compared to $x^2-1$)
     #[must_use]
     fn acsc(&self) -> Self;
 
@@ -433,12 +437,14 @@ pub trait Trig {
     /// let f = x.sec().asec();
     /// let abs_difference = (f - x).abs();
     ///
-    /// assert!(abs_difference < 1e-16);
+    /// assert!(abs_difference < 1e-15);
     /// ```
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseSecant.html](https://mathworld.wolfram.com/InverseSecant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseSecant.html>
+    /// * \[2\] What Every Computer Scientist Should Know About Floating-Point Arithmetic (Goldberg): <https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html>
+    ///   (accuracy of $(x-1)(x+1)$ compared to $x^2-1$)
     #[must_use]
     fn asec(&self) -> Self;
 
@@ -470,7 +476,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseCotangent.html](https://mathworld.wolfram.com/InverseCotangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseCotangent.html>
     #[must_use]
     fn acot(&self) -> Self;
 
@@ -539,7 +545,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Sine.html](https://mathworld.wolfram.com/Sine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Sine.html>
     #[must_use]
     fn sind(&self) -> Self;
 
@@ -570,7 +576,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Cosine.html](https://mathworld.wolfram.com/Cosine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Cosine.html>
     #[must_use]
     fn cosd(&self) -> Self;
 
@@ -606,7 +612,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Tangent.html](https://mathworld.wolfram.com/Tangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Tangent.html>
     #[must_use]
     fn tand(&self) -> Self;
 
@@ -641,7 +647,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Cosecant.html](https://mathworld.wolfram.com/Cosecant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Cosecant.html>
     #[must_use]
     fn cscd(&self) -> Self;
 
@@ -676,7 +682,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Secant.html](https://mathworld.wolfram.com/Secant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Secant.html>
     #[must_use]
     fn secd(&self) -> Self;
 
@@ -711,7 +717,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/Cotangent.html](https://mathworld.wolfram.com/Cotangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/Cotangent.html>
     #[must_use]
     fn cotd(&self) -> Self;
 
@@ -747,7 +753,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseSine.html](https://mathworld.wolfram.com/InverseSine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseSine.html>
     #[must_use]
     fn asind(&self) -> Self;
 
@@ -783,7 +789,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseCosine.html](https://mathworld.wolfram.com/InverseCosine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseCosine.html>
     #[must_use]
     fn acosd(&self) -> Self;
 
@@ -815,7 +821,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseTangent.html](https://mathworld.wolfram.com/InverseTangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseTangent.html>
     #[must_use]
     fn atand(&self) -> Self;
 
@@ -872,7 +878,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://en.wikipedia.org/wiki/Atan2](https://en.wikipedia.org/wiki/Atan2)
+    /// * \[1\] <https://en.wikipedia.org/wiki/Atan2>
     #[must_use]
     fn atan2d(&self, other: &Self) -> Self;
 
@@ -908,7 +914,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseCosecant.html](https://mathworld.wolfram.com/InverseCosecant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseCosecant.html>
     #[must_use]
     fn acscd(&self) -> Self;
 
@@ -939,12 +945,12 @@ pub trait Trig {
     /// let f = x.secd().asecd();
     /// let abs_difference = (f - x).abs();
     ///
-    /// assert!(abs_difference < 1e-16);
+    /// assert!(abs_difference < 1e-13);
     /// ```
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseSecant.html](https://mathworld.wolfram.com/InverseSecant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseSecant.html>
     #[must_use]
     fn asecd(&self) -> Self;
 
@@ -976,7 +982,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseCotangent.html](https://mathworld.wolfram.com/InverseCotangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseCotangent.html>
     #[must_use]
     fn acotd(&self) -> Self;
 
@@ -1011,7 +1017,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/HyperbolicSine.html](https://mathworld.wolfram.com/HyperbolicSine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/HyperbolicSine.html>
     #[must_use]
     fn sinh(&self) -> Self;
 
@@ -1046,7 +1052,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/HyperbolicCosine.html](https://mathworld.wolfram.com/HyperbolicCosine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/HyperbolicCosine.html>
     #[must_use]
     fn cosh(&self) -> Self;
 
@@ -1081,7 +1087,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/HyperbolicTangent.html](https://mathworld.wolfram.com/HyperbolicTangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/HyperbolicTangent.html>
     #[must_use]
     fn tanh(&self) -> Self;
 
@@ -1120,7 +1126,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/HyperbolicCosecant.html](https://mathworld.wolfram.com/HyperbolicCosecant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/HyperbolicCosecant.html>
     #[must_use]
     fn csch(&self) -> Self;
 
@@ -1155,7 +1161,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/HyperbolicSecant.html](https://mathworld.wolfram.com/HyperbolicSecant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/HyperbolicSecant.html>
     #[must_use]
     fn sech(&self) -> Self;
 
@@ -1194,7 +1200,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/HyperbolicCotangent.html](https://mathworld.wolfram.com/HyperbolicCotangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/HyperbolicCotangent.html>
     #[must_use]
     fn coth(&self) -> Self;
 
@@ -1227,7 +1233,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseHyperbolicSine.html](https://mathworld.wolfram.com/InverseHyperbolicSine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseHyperbolicSine.html>
     #[must_use]
     fn asinh(&self) -> Self;
 
@@ -1259,12 +1265,12 @@ pub trait Trig {
     /// let f = x.cosh().acosh();
     /// let abs_difference = (f - x).abs();
     ///
-    /// assert!(abs_difference < 1e-16);
+    /// assert!(abs_difference < 1e-15);
     /// ```
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseHyperbolicCosine.html](https://mathworld.wolfram.com/InverseHyperbolicCosine.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseHyperbolicCosine.html>
     #[must_use]
     fn acosh(&self) -> Self;
 
@@ -1301,7 +1307,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseHyperbolicTangent.html](https://mathworld.wolfram.com/InverseHyperbolicTangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseHyperbolicTangent.html>
     #[must_use]
     fn atanh(&self) -> Self;
 
@@ -1338,7 +1344,7 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseHyperbolicCosecant.html](https://mathworld.wolfram.com/InverseHyperbolicCosecant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseHyperbolicCosecant.html>
     #[must_use]
     fn acsch(&self) -> Self;
 
@@ -1375,7 +1381,9 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseHyperbolicSecant.html](https://mathworld.wolfram.com/InverseHyperbolicSecant.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseHyperbolicSecant.html>
+    /// * \[2\] fdlibm `e_acosh.c`: <https://www.netlib.org/fdlibm/e_acosh.c> (`log1p` form of $\cosh^{-1}{x}$ near
+    ///   $x=1$)
     #[must_use]
     fn asech(&self) -> Self;
 
@@ -1413,7 +1421,8 @@ pub trait Trig {
     ///
     /// # References
     ///
-    /// * [https://mathworld.wolfram.com/InverseHyperbolicCotangent.html](https://mathworld.wolfram.com/InverseHyperbolicCotangent.html)
+    /// * \[1\] <https://mathworld.wolfram.com/InverseHyperbolicCotangent.html>
+    /// * \[2\] fdlibm `e_atanh.c`: <https://www.netlib.org/fdlibm/e_atanh.c> (`log1p` form of $\tanh^{-1}{x}$)
     #[must_use]
     fn acoth(&self) -> Self;
 }

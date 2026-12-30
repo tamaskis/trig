@@ -48,13 +48,13 @@
 //! ```
 
 // Linter setup.
-#![warn(missing_docs, warnings, clippy::all, clippy::pedantic, clippy::cargo)]
-#![allow(clippy::float_cmp, clippy::unreadable_literal)]
+#![warn(missing_docs, clippy::all, clippy::pedantic, clippy::cargo)]
+#![deny(rustdoc::broken_intra_doc_links)]
 
 // Module declarations.
-pub(crate) mod f32_impl;
-pub(crate) mod f64_impl;
-pub(crate) mod trig_trait;
+mod f32_impl;
+mod f64_impl;
+mod trig_trait;
 
 // Re-exports.
 pub use crate::trig_trait::Trig;

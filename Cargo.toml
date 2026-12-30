@@ -1,19 +1,21 @@
 [package]
 name = "trig"
-version = "0.4.0"
+version = "0.5.0"
 authors = ["Tamas Kis"]
 edition = "2024"
+rust-version = "1.90"
 description = "Complete set of trigonometric and hyperbolic functions in Rust."
+keywords = ["trigonometry", "mathematics", "math", "trigonometric", "functions"]
+categories = ["mathematics", "science", "algorithms"]
 documentation = "https://docs.rs/trig"
 repository = "https://github.com/tamaskis/trig"
 license = "MIT OR Apache-2.0"
-keywords = ["trigonometry", "mathematics", "math", "trigonometric", "functions"]
-categories = ["mathematics", "science", "algorithms"]
 
-exclude = [".github/", ".vscode/", "book/", ".gitignore", "Cargo.lock"]
+exclude = [".gitignore", ".github/", ".vscode/", "Cargo.lock", "book/"]
 
 [package.metadata.docs.rs]
+all-features = true
 rustdoc-args = [ "--html-in-header", "src/docs-header.html" ]
 
 [dev-dependencies]
-numtest = "0.5.0"
+numtest = "0.9.0"
